@@ -16,26 +16,38 @@ function Home({ stories, searchQuery }) {
 
   return (
     <div className="container">
-      {/* Hero Banner */}
+      {/* Editorial Hero Banner */}
       <div className="hero-banner">
         <div>
-          <h1>Dunia Cerita Tanpa Batas.</h1>
+          <span className="hero-eyebrow">Edisi Pilihan Minggu Ini</span>
+          <h1>Kisah yang Ditulis dengan Hati, Dibaca Tanpa Henti.</h1>
           <p>
-            Baca ribuan web novel dan Alternate Universe (AU) pilihan, atau mulai publikasikan karya fiksi berserimu sendiri hari ini.
+            Jelajahi koleksi web novel dan Alternate Universe terkurasi, atau mulai bagikan bab pertama dari cerita yang selama ini kamu simpan.
           </p>
           <div style={{ display: 'flex', gap: '12px' }}>
             <Link to="/create-story">
-              <button style={{ background: 'white', color: '#ff500a', border: 'none', padding: '11px 22px', borderRadius: '20px', fontWeight: '700' }}>
-                Mulai Menulis
+              <button style={{
+                background: '#faf9f6',
+                color: '#1c1917',
+                border: 'none',
+                padding: '12px 26px',
+                borderRadius: '99px',
+                fontWeight: '600',
+                fontSize: '14px'
+              }}>
+                Mulai Menulis Naskah
               </button>
             </Link>
           </div>
         </div>
-        <div style={{ fontSize: '72px', opacity: 0.9 }}>📚</div>
       </div>
 
       {/* Filter Genre */}
-      <h2 style={{ fontSize: '20px', fontWeight: '800', marginBottom: '14px' }}>Jelajahi Berdasarkan Genre</h2>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '16px' }}>
+        <h2 style={{ fontSize: '24px', fontWeight: '700' }}>Koleksi Cerita Terkini</h2>
+        <span style={{ fontSize: '13px', color: '#8a817c' }}>{filteredStories.length} karya tersedia</span>
+      </div>
+
       <div className="genre-tabs">
         {GENRES.map((genre) => (
           <button
@@ -50,19 +62,19 @@ function Home({ stories, searchQuery }) {
 
       {/* Daftar Cerita */}
       {filteredStories.length === 0 ? (
-        <p style={{ textAlign: 'center', color: '#71717a', padding: '40px 0' }}>
-          Tidak ada cerita yang cocok dengan pencarianmu.
+        <p style={{ textAlign: 'center', color: '#8a817c', padding: '56px 0' }}>
+          Tidak ada karya yang sesuai dengan kata kunci pencarianmu.
         </p>
       ) : (
         <div className="story-grid">
           {filteredStories.map((story) => (
             <Link to={`/story/${story.id}`} key={story.id} className="story-card">
-              {/* Sampul Buku */}
+              {/* Sampul Buku dengan efek jilid */}
               <div className="book-cover" style={{ background: story.coverColor }}>
-                <span style={{ fontSize: '10px', textTransform: 'uppercase', opacity: 0.85 }}>
+                <span style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.1em', opacity: 0.85 }}>
                   {story.genre}
                 </span>
-                <span style={{ fontSize: '14px', lineHeight: '1.2' }}>{story.title}</span>
+                <span className="book-cover-title">{story.title}</span>
               </div>
 
               {/* Info Cerita */}
@@ -72,22 +84,24 @@ function Home({ stories, searchQuery }) {
                   <p className="story-author">oleh @{story.author}</p>
 
                   <div className="story-stats">
-                    <span>👁️ {story.reads}</span>
-                    <span>⭐ {story.votes}</span>
-                    <span>📑 {story.chapters.length} Bab</span>
+                    <span>{story.reads} dibaca</span>
+                    <span>•</span>
+                    <span>{story.votes} vote</span>
+                    <span>•</span>
+                    <span>{story.chapters.length} bab</span>
                   </div>
 
                   <p className="story-synopsis">{story.synopsis}</p>
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '6px', borderTop: '1px solid #f3f1ed' }}>
                   <span className="tag-badge">{story.genre}</span>
                   <span style={{
-                    fontSize: '11px',
-                    fontWeight: '700',
-                    color: story.status === 'Tamat' ? '#059669' : '#d97706'
+                    fontSize: '11.5px',
+                    fontWeight: '600',
+                    color: story.status === 'Tamat' ? '#15803d' : '#b45309'
                   }}>
-                    ● {story.status}
+                    {story.status}
                   </span>
                 </div>
               </div>

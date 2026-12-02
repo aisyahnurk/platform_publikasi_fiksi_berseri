@@ -7,7 +7,7 @@ export const dummyStories = [
     status: 'Berlanjut',
     reads: '124K',
     votes: '18.5K',
-    coverColor: 'linear-gradient(135deg, #f97316, #db2777)',
+    coverColor: 'linear-gradient(155deg, #7c2d12, #b45309)',
     synopsis: 'Sebuah buku catatan kecil tertinggal di kursi kereta komuter Solo–Jogja. Siapa sangka pemiliknya adalah kakak tingkat yang selama ini ia hindari di kampus.',
     chapters: [
       {
@@ -34,7 +34,7 @@ export const dummyStories = [
     status: 'Tamat',
     reads: '89.2K',
     votes: '12.1K',
-    coverColor: 'linear-gradient(135deg, #2563eb, #7c3aed)',
+    coverColor: 'linear-gradient(155deg, #1e293b, #334155)',
     synopsis: 'Ketika sebuah model kecerdasan buatan yang ia latih untuk memprediksi kelulusan justru mulai menuliskan nama seseorang dari masa depan.',
     chapters: [
       {
@@ -54,7 +54,7 @@ export const dummyStories = [
     status: 'Berlanjut',
     reads: '210K',
     votes: '34.9K',
-    coverColor: 'linear-gradient(135deg, #059669, #0d9488)',
+    coverColor: 'linear-gradient(155deg, #14532d, #166534)',
     synopsis: 'Dua barista paruh waktu dengan sifat bertolak belakang terpaksa bekerja di shift yang sama demi menyelamatkan kedai kopi tua dari kebangkrutan.',
     chapters: [
       {
@@ -74,7 +74,7 @@ export const dummyStories = [
     status: 'Berlanjut',
     reads: '45.7K',
     votes: '6.8K',
-    coverColor: 'linear-gradient(135deg, #1e293b, #475569)',
+    coverColor: 'linear-gradient(155deg, #31102f, #4c1d95)',
     synopsis: 'Sebuah folder tersembunyi di jaringan lokal kampus berisi rekaman pesan dari tahun 2016 yang seharusnya sudah dihapus permanen.',
     chapters: [
       {

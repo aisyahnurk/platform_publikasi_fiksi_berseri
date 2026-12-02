@@ -12,19 +12,19 @@ function Navbar({ searchQuery, setSearchQuery, user, onLogout }) {
     <header className="navbar">
       <div className="nav-left">
         <Link to="/" className="brand-logo">
-          <span>📖</span> FiksiKita
+          FiksiKita<span className="brand-dot"></span>
         </Link>
 
         <nav className="nav-links">
-          <Link to="/">Jelajah</Link>
-          <Link to="/create-story">+ Tulis Cerita</Link>
+          <Link to="/">Katalog Cerita</Link>
+          <Link to="/create-story">Tulis Karya</Link>
         </nav>
 
         <div className="search-bar">
-          <span>🔍</span>
+          <span style={{ color: '#8a817c', fontSize: '13px' }}>⌕</span>
           <input
             type="text"
-            placeholder="Cari judul cerita atau penulis..."
+            placeholder="Cari judul, penulis, atau genre..."
             value={searchQuery}
             onChange={handleSearch}
           />
@@ -34,8 +34,8 @@ function Navbar({ searchQuery, setSearchQuery, user, onLogout }) {
       <div className="nav-right">
         {user ? (
           <>
-            <span style={{ fontSize: '14px', fontWeight: '600', color: '#3f3f46' }}>
-              Halo, @{user.username}
+            <span style={{ fontSize: '13.5px', fontWeight: '600', color: '#57534e' }}>
+              @{user.username}
             </span>
             <button onClick={onLogout} className="btn-outline">
               Keluar
@@ -47,7 +47,7 @@ function Navbar({ searchQuery, setSearchQuery, user, onLogout }) {
               <button className="btn-outline">Masuk</button>
             </Link>
             <Link to="/register">
-              <button className="btn-primary">Daftar Gratis</button>
+              <button className="btn-primary">Daftar</button>
             </Link>
           </>
         )}
