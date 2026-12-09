@@ -1,20 +1,31 @@
+import json
 import os
+from pathlib import Path
 from typing import List
-from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Request
+
+from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import OAuth2PasswordRequestForm
 from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 
+from app.api import auth
 from app.core.database import Base, engine, get_db
 from app.models import models
 from app.schemas import schemas
-from app.api import auth
 from app.utils.upload import save_uploaded_image
+
+BASE_DIR = Path(__file__).resolve().parent
+BACKEND_DIR = BASE_DIR.parent
+STATIC_DIR = BACKEND_DIR / "static"
+UPLOADS_DIR = STATIC_DIR / "uploads"
+TEMPLATES_DIR = BASE_DIR / "templates"
 
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="API Platform Web Novel & AU Chat")
+templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
 app.add_middleware(
     CORSMiddleware,
@@ -24,8 +35,20 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-os.makedirs("static/uploads", exist_ok=True)
-app.mount("/static", StaticFiles(directory="static"), name="static")
+os.makedirs(UPLOADS_DIR, exist_ok=True)
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+
+def parse_chat_content(raw_chat):
+    if not raw_chat:
+        return []
+    if isinstance(raw_chat, str):
+        try:
+            parsed = json.loads(raw_chat)
+            return parsed if isinstance(parsed, list) else []
+        except json.JSONDecodeError:
+            return []
+    return raw_chat if isinstance(raw_chat, list) else []
 
 
 def build_chapter_response(chapter: models.Chapter, include_characters: bool = False):
@@ -36,10 +59,10 @@ def build_chapter_response(chapter: models.Chapter, include_characters: bool = F
         "title": chapter.title,
         "format_type": chapter.format_type,
         "narrative_content": chapter.narrative_content,
-        "chat_content": chapter.chat_content,
+        "chat_content": parse_chat_content(chapter.chat_content),
         "is_published": chapter.is_published,
-        "votes_count": len(chapter.votes),
-        "comments_count": len(chapter.comments),
+        "votes_count": len(chapter.votes or []),
+        "comments_count": len(chapter.comments or []),
         "created_at": chapter.created_at,
     }
     if include_characters:
@@ -52,12 +75,87 @@ def root():
     return {"message": "Backend Platform Novel & AU siap digunakan!"}
 
 
+# ==================== UI VIEWS ====================
+@app.get("/ui")
+def ui_home(
+    request: Request,
+    search: str = None,
+    genre: str = None,
+    db: Session = Depends(get_db),
+):
+    query = db.query(models.Story)
+    if search:
+        query = query.filter(models.Story.title.ilike(f"%{search}%"))
+    if genre:
+        query = query.filter(models.Story.genre.ilike(f"%{genre}%"))
+
+    stories = query.order_by(models.Story.created_at.desc()).all()
+    return templates.TemplateResponse(
+        request=request,
+        name="index.html",
+        context={
+            "stories": stories,
+            "search": search or "",
+            "genre": genre or "",
+            "total_stories": db.query(models.Story).count(),
+            "total_chapters": db.query(models.Chapter).count(),
+            "total_users": db.query(models.User).count(),
+        },
+    )
+
+
+@app.get("/ui/stories/{story_id}")
+def ui_story_detail(request: Request, story_id: int, db: Session = Depends(get_db)):
+    story = db.query(models.Story).filter(models.Story.id == story_id).first()
+    if not story:
+        raise HTTPException(status_code=404, detail="Cerita tidak ditemukan.")
+
+    chapters = (
+        db.query(models.Chapter)
+        .filter(models.Chapter.story_id == story_id)
+        .order_by(models.Chapter.chapter_number)
+        .all()
+    )
+    return templates.TemplateResponse(
+        request=request,
+        name="story_detail.html",
+        context={"story": story, "chapters": chapters},
+    )
+
+
+@app.get("/ui/chapters/{chapter_id}")
+def ui_read_chapter(request: Request, chapter_id: int, db: Session = Depends(get_db)):
+    chapter = db.query(models.Chapter).filter(models.Chapter.id == chapter_id).first()
+    if not chapter:
+        raise HTTPException(status_code=404, detail="Bab tidak ditemukan.")
+
+    chapter_data = {
+        "id": chapter.id,
+        "story_id": chapter.story_id,
+        "chapter_number": chapter.chapter_number,
+        "title": chapter.title,
+        "format_type": chapter.format_type,
+        "narrative_content": chapter.narrative_content,
+        "chat_content": parse_chat_content(chapter.chat_content),
+        "story": chapter.story,
+    }
+    return templates.TemplateResponse(
+        request=request,
+        name="reader.html",
+        context={"chapter": chapter_data},
+    )
+
+
 # ==================== 1. AUTH ====================
 @app.post("/auth/register", response_model=schemas.UserResponse)
 def register(user: schemas.UserCreate, db: Session = Depends(get_db)):
-    existing = db.query(models.User).filter(
-        (models.User.email == user.email) | (models.User.username == user.username)
-    ).first()
+    existing = (
+        db.query(models.User)
+        .filter(
+            (models.User.email == user.email) | (models.User.username == user.username)
+        )
+        .first()
+    )
     if existing:
         raise HTTPException(status_code=400, detail="Username atau email sudah terdaftar.")
 
@@ -74,8 +172,14 @@ def register(user: schemas.UserCreate, db: Session = Depends(get_db)):
 
 
 @app.post("/auth/login", response_model=schemas.Token)
-def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
-    user = db.query(models.User).filter(models.User.username == form_data.username).first()
+def login(
+    form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)
+):
+    user = (
+        db.query(models.User)
+        .filter(models.User.username == form_data.username)
+        .first()
+    )
     if not user or not auth.verify_password(form_data.password, user.password_hash):
         raise HTTPException(status_code=401, detail="Username atau password salah.")
 
@@ -104,7 +208,9 @@ def create_story(
 
 
 @app.get("/stories", response_model=List[schemas.StoryResponse])
-def get_all_stories(genre: str = None, search: str = None, db: Session = Depends(get_db)):
+def get_all_stories(
+    genre: str = None, search: str = None, db: Session = Depends(get_db)
+):
     query = db.query(models.Story)
     if genre:
         query = query.filter(models.Story.genre.ilike(f"%{genre}%"))
@@ -265,10 +371,14 @@ def toggle_vote(
     if not chapter:
         raise HTTPException(status_code=404, detail="Bab tidak ditemukan.")
 
-    existing_vote = db.query(models.ChapterVote).filter(
-        models.ChapterVote.user_id == current_user.id,
-        models.ChapterVote.chapter_id == chapter_id,
-    ).first()
+    existing_vote = (
+        db.query(models.ChapterVote)
+        .filter(
+            models.ChapterVote.user_id == current_user.id,
+            models.ChapterVote.chapter_id == chapter_id,
+        )
+        .first()
+    )
 
     if existing_vote:
         db.delete(existing_vote)
@@ -280,7 +390,11 @@ def toggle_vote(
         db.commit()
         voted = True
 
-    total_votes = db.query(models.ChapterVote).filter(models.ChapterVote.chapter_id == chapter_id).count()
+    total_votes = (
+        db.query(models.ChapterVote)
+        .filter(models.ChapterVote.chapter_id == chapter_id)
+        .count()
+    )
     return {"chapter_id": chapter_id, "voted": voted, "votes_count": total_votes}
 
 
@@ -345,15 +459,23 @@ def toggle_library(
     if not story:
         raise HTTPException(status_code=404, detail="Cerita tidak ditemukan.")
 
-    existing_item = db.query(models.LibraryItem).filter(
-        models.LibraryItem.user_id == current_user.id,
-        models.LibraryItem.story_id == story_id,
-    ).first()
+    existing_item = (
+        db.query(models.LibraryItem)
+        .filter(
+            models.LibraryItem.user_id == current_user.id,
+            models.LibraryItem.story_id == story_id,
+        )
+        .first()
+    )
 
     if existing_item:
         db.delete(existing_item)
         db.commit()
-        return {"story_id": story_id, "saved": False, "message": "Cerita dihapus dari library."}
+        return {
+            "story_id": story_id,
+            "saved": False,
+            "message": "Cerita dihapus dari library.",
+        }
 
     new_item = models.LibraryItem(user_id=current_user.id, story_id=story_id)
     db.add(new_item)
@@ -366,5 +488,9 @@ def get_my_library(
     db: Session = Depends(get_db),
     current_user: models.User = Depends(auth.get_current_user),
 ):
-    items = db.query(models.LibraryItem).filter(models.LibraryItem.user_id == current_user.id).all()
+    items = (
+        db.query(models.LibraryItem)
+        .filter(models.LibraryItem.user_id == current_user.id)
+        .all()
+    )
     return [item.story for item in items if item.story]
