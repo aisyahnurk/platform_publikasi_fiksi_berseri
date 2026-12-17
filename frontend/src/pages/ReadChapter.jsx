@@ -16,7 +16,6 @@ function ReadChapter({ stories }) {
   const currentIndex = story?.chapters.findIndex((c) => c.id === Number(chapterId));
   const chapter = story?.chapters[currentIndex];
 
-  // Hitung progress scroll baca
   useEffect(() => {
     const handleScroll = () => {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -31,7 +30,7 @@ function ReadChapter({ stories }) {
   if (!story || !chapter) {
     return (
       <div className="container">
-        <p style={{ color: '#8a817c' }}>Bab tidak ditemukan.</p>
+        <p style={{ color: '#968e85' }}>Bab tidak ditemukan.</p>
       </div>
     );
   }
@@ -49,30 +48,31 @@ function ReadChapter({ stories }) {
     setCommentText('');
   };
 
-  // Pisahkan paragraf agar paragraf pertama bisa diberi Drop Cap elegan
   const paragraphs = chapter.content.split('\n\n');
 
   return (
     <div style={{
-      backgroundColor: darkMode ? '#141210' : '#faf9f6',
-      color: darkMode ? '#e7e5e4' : '#1c1917',
-      minHeight: 'calc(100vh - 74px)',
+      backgroundColor: darkMode ? '#181614' : '#fcfbf9',
+      color: darkMode ? '#e5dfd5' : '#2d2926',
+      minHeight: '100vh',
       paddingBottom: '80px',
+      borderRadius: '16px',
       transition: 'background-color 0.3s, color 0.3s'
     }}>
-      {/* Reading Progress Bar di bawah Navbar */}
+      {/* Reading Progress Bar menempel rapi di tepi paling atas layar */}
       <div style={{
-        position: 'sticky',
-        top: '74px',
-        zIndex: 90,
-        height: '3px',
-        width: '100%',
-        background: darkMode ? '#292524' : '#e7e5e4'
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 200,
+        height: '4px',
+        background: darkMode ? '#292524' : '#e5dfd5'
       }}>
         <div style={{
           height: '100%',
           width: `${scrollProgress}%`,
-          background: darkMode ? '#fbbf24' : '#7c2d12',
+          background: darkMode ? '#c68b38' : '#2b4640',
           transition: 'width 0.15s ease-out'
         }} />
       </div>
@@ -91,7 +91,7 @@ function ReadChapter({ stories }) {
         <Link
           to={`/story/${story.id}`}
           style={{
-            color: darkMode ? '#d6d3d1' : '#57534e',
+            color: darkMode ? '#d6d3d1' : '#6b635b',
             fontWeight: '600',
             fontSize: '13.5px',
             display: 'flex',
@@ -99,18 +99,17 @@ function ReadChapter({ stories }) {
             gap: '6px'
           }}
         >
-          ← Kembali ke <span style={{ color: darkMode ? '#fbbf24' : '#7c2d12' }}>{story.title}</span>
+          ← Kembali ke <span style={{ color: darkMode ? '#e5b54f' : '#2b4640' }}>{story.title}</span>
         </Link>
 
         <div style={{
           display: 'flex',
           gap: '6px',
           alignItems: 'center',
-          background: darkMode ? '#1c1917' : '#ffffff',
+          background: darkMode ? '#24201d' : '#f6f3ec',
           padding: '5px 8px',
-          borderRadius: '99px',
-          border: `1px solid ${darkMode ? '#292524' : '#e7e5e4'}`,
-          boxShadow: '0 2px 8px rgba(0,0,0,0.03)'
+          borderRadius: '10px',
+          border: `1px solid ${darkMode ? '#36302b' : '#e5dfd5'}`
         }}>
           <button
             onClick={() => setFontSize((s) => Math.max(15, s - 1.5))}
@@ -118,7 +117,7 @@ function ReadChapter({ stories }) {
               background: 'transparent',
               border: 'none',
               padding: '5px 11px',
-              borderRadius: '99px',
+              borderRadius: '7px',
               fontSize: '12.5px',
               fontWeight: '600',
               color: 'inherit'
@@ -127,14 +126,14 @@ function ReadChapter({ stories }) {
           >
             A-
           </button>
-          <span style={{ fontSize: '11px', color: '#8a817c' }}>|</span>
+          <span style={{ fontSize: '11px', color: '#968e85' }}>|</span>
           <button
             onClick={() => setFontSize((s) => Math.min(26, s + 1.5))}
             style={{
               background: 'transparent',
               border: 'none',
               padding: '5px 11px',
-              borderRadius: '99px',
+              borderRadius: '7px',
               fontSize: '13.5px',
               fontWeight: '700',
               color: 'inherit'
@@ -143,17 +142,17 @@ function ReadChapter({ stories }) {
           >
             A+
           </button>
-          <span style={{ fontSize: '11px', color: '#8a817c' }}>|</span>
+          <span style={{ fontSize: '11px', color: '#968e85' }}>|</span>
           <button
             onClick={() => setDarkMode(!darkMode)}
             style={{
-              background: darkMode ? '#292524' : '#f3f1ed',
-              border: 'none',
+              background: darkMode ? '#36302b' : '#ffffff',
+              border: `1px solid ${darkMode ? '#443d37' : '#e5dfd5'}`,
               padding: '6px 14px',
-              borderRadius: '99px',
+              borderRadius: '7px',
               fontSize: '12px',
               fontWeight: '600',
-              color: darkMode ? '#fbbf24' : '#1c1917'
+              color: darkMode ? '#e5b54f' : '#2d2926'
             }}
           >
             {darkMode ? '☀ Terang' : '☾ Gelap'}
@@ -161,23 +160,23 @@ function ReadChapter({ stories }) {
         </div>
       </div>
 
-      {/* Lembar Naskah Utama (Editorial Paper Sheet) */}
+      {/* Lembar Naskah Utama */}
       <article style={{
         maxWidth: '780px',
         margin: '8px auto 0',
-        backgroundColor: darkMode ? '#1c1917' : '#ffffff',
-        border: `1px solid ${darkMode ? '#292524' : '#e7e5e4'}`,
-        borderRadius: '20px',
-        padding: '56px 64px',
-        boxShadow: darkMode ? '0 16px 40px rgba(0,0,0,0.4)' : '0 12px 36px rgba(28, 25, 23, 0.05)'
+        backgroundColor: darkMode ? '#201d1a' : '#ffffff',
+        border: `1px solid ${darkMode ? '#36302b' : '#e5dfd5'}`,
+        borderRadius: '16px',
+        padding: '52px 60px',
+        boxShadow: darkMode ? '0 16px 40px rgba(0,0,0,0.4)' : '0 4px 16px rgba(45, 41, 38, 0.04)'
       }}>
         {/* Header Bab Terpusat */}
-        <header style={{ textAlign: 'center', marginBottom: '44px' }}>
+        <header style={{ textAlign: 'center', marginBottom: '40px' }}>
           <span style={{
             fontSize: '11px',
             textTransform: 'uppercase',
             letterSpacing: '0.16em',
-            color: darkMode ? '#fbbf24' : '#7c2d12',
+            color: darkMode ? '#e5b54f' : '#2b4640',
             fontWeight: '700',
             display: 'block',
             marginBottom: '12px'
@@ -186,22 +185,22 @@ function ReadChapter({ stories }) {
           </span>
 
           <h1 style={{
-            fontSize: '34px',
+            fontSize: '36px',
             fontWeight: '700',
-            lineHeight: '1.25',
-            marginBottom: '14px'
+            lineHeight: '1.2',
+            marginBottom: '12px'
           }}>
             {chapter.title}
           </h1>
 
-          <p style={{ fontSize: '13px', color: '#8a817c' }}>
-            Ditulis oleh <strong style={{ color: darkMode ? '#d6d3d1' : '#57534e' }}>@{story.author}</strong> • {chapter.date}
+          <p style={{ fontSize: '13px', color: '#968e85' }}>
+            Ditulis oleh <strong style={{ color: darkMode ? '#e5dfd5' : '#6b635b' }}>@{story.author}</strong> • {chapter.date}
           </p>
 
-          {/* Ornamen Pemisah Klasik */}
+          {/* Ornamen Pemisah */}
           <div style={{
-            marginTop: '28px',
-            color: darkMode ? '#57534e' : '#d6d3d1',
+            marginTop: '24px',
+            color: darkMode ? '#4a423b' : '#d5cec2',
             letterSpacing: '12px',
             fontSize: '13px'
           }}>
@@ -214,7 +213,7 @@ function ReadChapter({ stories }) {
           fontFamily: "'Lora', serif",
           fontSize: `${fontSize}px`,
           lineHeight: '2',
-          color: darkMode ? '#d6d3d1' : '#292524'
+          color: darkMode ? '#e5dfd5' : '#2d2926'
         }}>
           {paragraphs.map((para, idx) => (
             <p key={idx} style={{ marginBottom: '24px', textAlign: 'justify' }}>
@@ -222,13 +221,13 @@ function ReadChapter({ stories }) {
                 <>
                   <span style={{
                     float: 'left',
-                    fontFamily: "'Playfair Display', serif",
-                    fontSize: `${fontSize * 2.7}px`,
+                    fontFamily: "'Cormorant Garamond', serif",
+                    fontSize: `${fontSize * 2.8}px`,
                     lineHeight: '0.85',
                     paddingRight: '10px',
                     paddingTop: '4px',
                     fontWeight: '700',
-                    color: darkMode ? '#fbbf24' : '#7c2d12'
+                    color: darkMode ? '#e5b54f' : '#2b4640'
                   }}>
                     {para.charAt(0)}
                   </span>
@@ -245,7 +244,7 @@ function ReadChapter({ stories }) {
         <div style={{
           marginTop: '48px',
           paddingTop: '28px',
-          borderTop: `1px solid ${darkMode ? '#292524' : '#f3f1ed'}`,
+          borderTop: `1px solid ${darkMode ? '#36302b' : '#f2eee6'}`,
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -256,13 +255,13 @@ function ReadChapter({ stories }) {
             type="button"
             onClick={() => setVoted(!voted)}
             style={{
-              padding: '10px 22px',
-              borderRadius: '99px',
-              border: `1px solid ${voted ? '#7c2d12' : (darkMode ? '#44403c' : '#d6d3d1')}`,
-              background: voted ? (darkMode ? '#431407' : '#fdf2ee') : 'transparent',
-              color: voted ? (darkMode ? '#fbbf24' : '#7c2d12') : 'inherit',
+              padding: '9px 20px',
+              borderRadius: '8px',
+              border: `1px solid ${voted ? '#6d2e2e' : (darkMode ? '#443d37' : '#e5dfd5')}`,
+              background: voted ? (darkMode ? '#451a1a' : '#f9ecec') : 'transparent',
+              color: voted ? (darkMode ? '#fca5a5' : '#6d2e2e') : 'inherit',
               fontWeight: '600',
-              fontSize: '13.5px'
+              fontSize: '13px'
             }}
           >
             {voted ? '★ Bab Ini Telah Di-Vote' : '☆ Beri Vote untuk Bab Ini'}
@@ -273,7 +272,7 @@ function ReadChapter({ stories }) {
               <Link to={`/story/${story.id}/chapter/${prevChapter.id}`}>
                 <button
                   className="btn-outline"
-                  style={{ color: 'inherit', borderColor: darkMode ? '#44403c' : '#d6d3d1' }}
+                  style={{ color: 'inherit', borderColor: darkMode ? '#443d37' : '#e5dfd5' }}
                 >
                   ← Sebelumnya
                 </button>
@@ -301,16 +300,16 @@ function ReadChapter({ stories }) {
       <section style={{
         maxWidth: '780px',
         margin: '24px auto 0',
-        backgroundColor: darkMode ? '#1c1917' : '#ffffff',
-        border: `1px solid ${darkMode ? '#292524' : '#e7e5e4'}`,
-        borderRadius: '20px',
-        padding: '32px 40px'
+        backgroundColor: darkMode ? '#201d1a' : '#f6f3ec',
+        border: `1px solid ${darkMode ? '#36302b' : '#e5dfd5'}`,
+        borderRadius: '16px',
+        padding: '28px 36px'
       }}>
-        <h3 className="serif-title" style={{ fontSize: '20px', marginBottom: '16px' }}>
+        <h3 className="editorial-serif" style={{ fontSize: '22px', marginBottom: '16px' }}>
           Catatan Pembaca ({comments.length})
         </h3>
 
-        <form onSubmit={handleAddComment} style={{ display: 'flex', gap: '10px', marginBottom: '24px' }}>
+        <form onSubmit={handleAddComment} style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
           <input
             type="text"
             placeholder="Tuliskan kesan atau apresiasimu untuk bab ini..."
@@ -318,10 +317,10 @@ function ReadChapter({ stories }) {
             onChange={(e) => setCommentText(e.target.value)}
             style={{
               flex: 1,
-              padding: '11px 16px',
-              borderRadius: '99px',
-              border: `1px solid ${darkMode ? '#44403c' : '#d6d3d1'}`,
-              background: darkMode ? '#141210' : '#faf9f6',
+              padding: '10px 14px',
+              borderRadius: '8px',
+              border: `1px solid ${darkMode ? '#443d37' : '#e5dfd5'}`,
+              background: darkMode ? '#181614' : '#ffffff',
               color: 'inherit',
               fontSize: '13.5px',
               outline: 'none'
@@ -332,22 +331,22 @@ function ReadChapter({ stories }) {
           </button>
         </form>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {comments.map((c) => (
             <div
               key={c.id}
               style={{
-                padding: '14px 18px',
-                borderRadius: '12px',
-                background: darkMode ? '#141210' : '#faf9f6',
-                border: `1px solid ${darkMode ? '#292524' : '#f3f1ed'}`
+                padding: '14px 16px',
+                borderRadius: '10px',
+                background: darkMode ? '#181614' : '#ffffff',
+                border: `1px solid ${darkMode ? '#36302b' : '#e5dfd5'}`
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', fontSize: '12.5px' }}>
-                <strong style={{ color: darkMode ? '#fbbf24' : '#7c2d12' }}>@{c.user}</strong>
-                <span style={{ color: '#8a817c' }}>{c.time}</span>
+                <strong style={{ color: darkMode ? '#e5b54f' : '#2b4640' }}>@{c.user}</strong>
+                <span style={{ color: '#968e85' }}>{c.time}</span>
               </div>
-              <p style={{ fontSize: '14px', color: darkMode ? '#d6d3d1' : '#57534e' }}>{c.text}</p>
+              <p style={{ fontSize: '13.5px', color: darkMode ? '#e5dfd5' : '#6b635b' }}>{c.text}</p>
             </div>
           ))}
         </div>
