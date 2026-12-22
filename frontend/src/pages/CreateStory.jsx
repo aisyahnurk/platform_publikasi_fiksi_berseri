@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 
 const COVER_THEMES = [
-  { name: 'Terracotta Senja', value: 'linear-gradient(155deg, #7c2d12, #b45309)' },
+  { name: 'Teal Perpustakaan', value: 'linear-gradient(155deg, #2b4640, #3a5c54)' },
+  { name: 'Burgundy Klasik', value: 'linear-gradient(155deg, #6d2e2e, #4a1c1c)' },
+  { name: 'Espresso Hangat', value: 'linear-gradient(155deg, #3b322c, #574a41)' },
   { name: 'Midnight Slate', value: 'linear-gradient(155deg, #1e293b, #334155)' },
-  { name: 'Forest Emerald', value: 'linear-gradient(155deg, #14532d, #166534)' },
-  { name: 'Royal Plum', value: 'linear-gradient(155deg, #31102f, #4c1d95)' },
-  { name: 'Espresso Klasik', value: 'linear-gradient(155deg, #1c1917, #44403c)' },
+  { name: 'Olive Senja', value: 'linear-gradient(155deg, #3f4e3c, #5c6e58)' },
 ];
 
-function CreateStory({ onAddStory, user }) {
+function CreateStory({ onAddStory, user, onLogout }) {
   const [title, setTitle] = useState('');
   const [genre, setGenre] = useState('AU');
   const [synopsis, setSynopsis] = useState('');
@@ -46,79 +46,72 @@ function CreateStory({ onAddStory, user }) {
 
   return (
     <div className="container">
-      {/* Header Navigasi Atas */}
-      <div style={{ marginBottom: '28px' }}>
-        <Link to="/" style={{ fontSize: '13.5px', color: '#8a817c', fontWeight: '500' }}>
+      {/* Topbar Konsisten */}
+      <div className="topbar">
+        <Link to="/" className="btn-back">
           ← Kembali ke Katalog Cerita
         </Link>
-        <div style={{ marginTop: '12px' }}>
-          <span className="tag-badge" style={{ marginBottom: '10px' }}>Studio Penulis</span>
-          <h1 style={{ fontSize: '32px', fontWeight: '700', color: '#1c1917' }}>
-            Publikasikan Karya Baru
-          </h1>
-          <p style={{ fontSize: '14.5px', color: '#57534e', marginTop: '4px' }}>
-            Lengkapi detail naskah dan bab pembuka untuk mulai membagikan ceritamu kepada pembaca.
-          </p>
+
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+          <span className="tag-badge">Studio Penulis</span>
+          <button type="button" onClick={onLogout} className="btn-logout">
+            Keluar
+          </button>
         </div>
       </div>
 
-      {/* Layout 2 Kolom: Preview Sampul Kiri + Form Naskah Kanan */}
+      {/* Header Banner */}
+      <div className="bento-banner" style={{ padding: '24px 32px', marginBottom: '24px' }}>
+        <div>
+          <span className="bento-banner-eyebrow">Studio Kreatif</span>
+          <h1 style={{ fontSize: '30px' }}>Publikasikan Karya Baru</h1>
+          <p style={{ fontSize: '13.5px', color: '#d6e4e0' }}>
+            Lengkapi identitas naskah dan bab pembuka untuk diterbitkan ke rak perpustakaan.
+          </p>
+        </div>
+        <div style={{ fontSize: '42px', opacity: 0.9 }}>✍️</div>
+      </div>
+
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-        gap: '32px',
+        gridTemplateColumns: '290px 1fr',
+        gap: '24px',
         alignItems: 'start'
       }}>
-        {/* Kolom Kiri: Live Preview Kartu Buku */}
-        <div style={{
-          background: '#ffffff',
-          padding: '28px',
-          borderRadius: '20px',
-          border: '1px solid #e7e5e4',
-          boxShadow: '0 2px 8px rgba(28, 25, 23, 0.04)',
-          maxWidth: '340px'
-        }}>
-          <div style={{
-            fontSize: '11px',
-            fontWeight: '700',
-            textTransform: 'uppercase',
-            letterSpacing: '0.1em',
-            color: '#8a817c',
-            marginBottom: '18px'
-          }}>
-            Pratinjau Sampul Buku
+        <div className="bento-box" style={{ textAlign: 'center' }}>
+          <div className="bento-title" style={{ justifyContent: 'center' }}>
+            <span>Pratinjau Sampul Buku</span>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <div
               className="book-cover"
               style={{
                 width: '165px',
-                height: '240px',
+                height: '235px',
                 background: coverColor,
                 padding: '20px 16px',
-                marginBottom: '18px',
+                marginBottom: '16px',
                 textAlign: 'left'
               }}
             >
               <span style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.1em', opacity: 0.85 }}>
                 {genre}
               </span>
-              <span style={{ fontFamily: "'Playfair Display', serif", fontSize: '18px', fontWeight: '700', lineHeight: '1.25' }}>
+              <span className="book-cover-title" style={{ fontSize: '18px' }}>
                 {title || 'Judul Ceritamu'}
               </span>
             </div>
 
-            <h3 className="serif-title" style={{ fontSize: '19px', fontWeight: '700', marginBottom: '4px' }}>
+            <h3 className="editorial-serif" style={{ fontSize: '20px', fontWeight: '700', marginBottom: '2px' }}>
               {title || 'Judul Ceritamu'}
             </h3>
-            <p style={{ fontSize: '13px', color: '#8a817c', marginBottom: '14px' }}>
+            <p style={{ fontSize: '12.5px', color: '#968e85', marginBottom: '16px' }}>
               oleh @{user ? user.username : 'penulis'}
             </p>
 
-            {/* Pilihan Warna Sampul */}
-            <div style={{ width: '100%', paddingTop: '16px', borderTop: '1px solid #f3f1ed' }}>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: '#57534e', marginBottom: '10px' }}>
+            <div style={{ width: '100%', paddingTop: '14px', borderTop: '1px solid #e5dfd5' }}>
+              <label style={{ display: 'block', fontSize: '11.5px', fontWeight: '600', color: '#6b635b', marginBottom: '10px' }}>
                 Pilih Nuansa Sampul
               </label>
               <div style={{ display: 'flex', justifyContent: 'center', gap: '10px' }}>
@@ -129,13 +122,12 @@ function CreateStory({ onAddStory, user }) {
                     title={theme.name}
                     onClick={() => setCoverColor(theme.value)}
                     style={{
-                      width: '28px',
-                      height: '28px',
+                      width: '26px',
+                      height: '26px',
                       borderRadius: '50%',
                       background: theme.value,
-                      border: coverColor === theme.value ? '3px solid #1c1917' : '2px solid #ffffff',
-                      boxShadow: '0 2px 6px rgba(0,0,0,0.18)',
-                      transition: 'transform 0.15s'
+                      border: coverColor === theme.value ? '3px solid #2d2926' : '2px solid #ffffff',
+                      boxShadow: '0 2px 6px rgba(0,0,0,0.18)'
                     }}
                   />
                 ))}
@@ -144,19 +136,11 @@ function CreateStory({ onAddStory, user }) {
           </div>
         </div>
 
-        {/* Kolom Kanan: Formulir Detail Cerita & Bab 1 */}
-        <div style={{
-          background: '#ffffff',
-          padding: '36px',
-          borderRadius: '20px',
-          border: '1px solid #e7e5e4',
-          boxShadow: '0 12px 32px rgba(28, 25, 23, 0.05)',
-          gridColumn: 'span 2'
-        }}>
+        <div className="bento-box" style={{ background: '#ffffff', padding: '32px' }}>
           <form onSubmit={handleSubmit}>
-            <h3 className="serif-title" style={{ fontSize: '20px', marginBottom: '18px', color: '#1c1917' }}>
-              1. Identitas Naskah
-            </h3>
+            <div className="bento-title">
+              <span>1. Identitas Naskah</span>
+            </div>
 
             <div className="form-group">
               <label>Judul Cerita</label>
@@ -197,11 +181,11 @@ function CreateStory({ onAddStory, user }) {
               />
             </div>
 
-            <hr style={{ margin: '28px 0', border: 'none', borderTop: '1px solid #e7e5e4' }} />
+            <hr style={{ margin: '24px 0', border: 'none', borderTop: '1px solid #e5dfd5' }} />
 
-            <h3 className="serif-title" style={{ fontSize: '20px', marginBottom: '18px', color: '#1c1917' }}>
-              2. Naskah Bab Pertama
-            </h3>
+            <div className="bento-title">
+              <span>2. Naskah Bab Pertama</span>
+            </div>
 
             <div className="form-group">
               <label>Judul Bab 1</label>
@@ -217,9 +201,9 @@ function CreateStory({ onAddStory, user }) {
             <div className="form-group">
               <label>Isi Cerita</label>
               <textarea
-                rows="9"
+                rows="8"
                 className="form-control"
-                style={{ fontFamily: "'Lora', serif", fontSize: '15.5px', lineHeight: '1.8' }}
+                style={{ fontFamily: "'Lora', serif", fontSize: '15px', lineHeight: '1.8' }}
                 placeholder="Mulai rangkai paragraf pertamamu di sini..."
                 required
                 value={firstChapterContent}
@@ -227,14 +211,12 @@ function CreateStory({ onAddStory, user }) {
               />
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '24px' }}>
-              <Link to="/">
-                <button type="button" className="btn-outline">
-                  Batal
-                </button>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '20px' }}>
+              <Link to="/" className="btn-back">
+                Batal
               </Link>
-              <button type="submit" className="btn-primary" style={{ padding: '12px 28px', fontSize: '14px' }}>
-                Terbitkan ke Katalog →
+              <button type="submit" className="btn-primary">
+                Terbitkan ke Rak →
               </button>
             </div>
           </form>

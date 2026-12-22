@@ -1,58 +1,95 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
-function Navbar({ searchQuery, setSearchQuery, user, onLogout }) {
-  const navigate = useNavigate();
-
-  const handleSearch = (e) => {
-    setSearchQuery(e.target.value);
-    navigate('/');
-  };
+function Navbar({ user, onLogout }) {
+  const location = useLocation();
+  const isAdmin = user?.role === 'admin';
 
   return (
-    <header className="navbar">
-      <div className="nav-left">
-        <Link to="/" className="brand-logo">
-          FiksiKita<span className="brand-dot"></span>
+    <aside className="sidebar">
+      <div>
+        <div className="window-dots">
+          <span className="dot" style={{ background: '#e06c53' }}></span>
+          <span className="dot" style={{ background: '#e5b54f' }}></span>
+          <span className="dot" style={{ background: '#68a678' }}></span>
+        </div>
+
+        <Link to="/" className="sidebar-brand">
+          <span>FiksiKita</span>
+          <span style={{ fontSize: '11px', fontFamily: 'Plus Jakarta Sans', color: '#968e85', fontWeight: '500' }}>
+            {isAdmin ? 'ADMIN' : 'v2.0'}
+          </span>
         </Link>
 
-        <nav className="nav-links">
-          <Link to="/">Katalog Cerita</Link>
-          <Link to="/create-story">Tulis Karya</Link>
+        {/* Menu Khusus Admin */}
+        {isAdmin && (
+          <>
+            <div className="sidebar-section-label">Administrator</div>
+            <nav className="sidebar-menu" style={{ marginBottom: '12px' }}>
+              <Link
+                to="/admin"
+                className={`sidebar-item ${location.pathname === '/admin' ? 'active' : ''}`}
+                style={{ color: '#6d2e2e' }}
+              >
+                <span>🛡</span> Panel Admin
+              </Link>
+            </nav>
+          </>
+        )}
+
+        <div className="sidebar-section-label">Ruang Baca</div>
+        <nav className="sidebar-menu">
+          <Link to="/" className={`sidebar-item ${location.pathname === '/' ? 'active' : ''}`}>
+            <span>⊞</span> Dashboard & Rak
+          </Link>
+          <a href="/#my-library" className="sidebar-item">
+            <span>▤</span> Koleksi Cerita
+          </a>
+          <a href="/#currently-reading" className="sidebar-item">
+            <span>◔</span> Sedang Dibaca
+          </a>
+          <a href="/#tbr-list" className="sidebar-item">
+            <span>☑</span> Daftar TBR (Nanti)
+          </a>
         </nav>
 
-        <div className="search-bar">
-          <span style={{ color: '#8a817c', fontSize: '13px' }}>⌕</span>
-          <input
-            type="text"
-            placeholder="Cari judul, penulis, atau genre..."
-            value={searchQuery}
-            onChange={handleSearch}
-          />
+        <div className="sidebar-section-label" style={{ marginTop: '14px' }}>Studio Penulis</div>
+        <nav className="sidebar-menu">
+          <Link
+            to="/create-story"
+            className={`sidebar-item ${location.pathname === '/create-story' ? 'active' : ''}`}
+          >
+            <span>✎</span> Tulis Karya Baru
+          </Link>
+        </nav>
+
+        <div className="sidebar-illustration-card">
+          <div style={{ fontSize: '26px', marginBottom: '6px' }}>{isAdmin ? '⚙️' : '📖'}</div>
+          <div style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: '700', fontSize: '15px' }}>
+            {isAdmin ? 'Mode Moderator' : 'Target Baca 2026'}
+          </div>
+          <p style={{ fontSize: '11.5px', color: '#6b635b', marginTop: '2px' }}>
+            {isAdmin ? 'Akses penuh manajemen' : '12 / 24 Cerita Selesai'}
+          </p>
         </div>
       </div>
 
-      <div className="nav-right">
-        {user ? (
-          <>
-            <span style={{ fontSize: '13.5px', fontWeight: '600', color: '#57534e' }}>
-              @{user.username}
-            </span>
-            <button onClick={onLogout} className="btn-outline">
+      {/* Info Akun */}
+      <div style={{ paddingTop: '14px', borderTop: '1px solid #e5dfd5' }}>
+        {user && (
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div>
+              <div style={{ fontSize: '13px', fontWeight: '700', color: '#2d2926' }}>@{user.username}</div>
+              <div style={{ fontSize: '11px', color: isAdmin ? '#6d2e2e' : '#968e85', fontWeight: isAdmin ? '600' : '400' }}>
+                {isAdmin ? 'Administrator' : 'Pembaca & Penulis'}
+              </div>
+            </div>
+            <button onClick={onLogout} className="btn-outline" style={{ padding: '5px 10px', fontSize: '12px' }}>
               Keluar
             </button>
-          </>
-        ) : (
-          <>
-            <Link to="/login">
-              <button className="btn-outline">Masuk</button>
-            </Link>
-            <Link to="/register">
-              <button className="btn-primary">Daftar</button>
-            </Link>
-          </>
+          </div>
         )}
       </div>
-    </header>
+    </aside>
   );
 }
 

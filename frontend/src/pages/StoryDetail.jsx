@@ -1,14 +1,45 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 
-function StoryDetail({ stories }) {
+function StoryDetail({ stories, onLogout }) {
   const { id } = useParams();
   const story = stories.find((item) => item.id === Number(id));
   const [voted, setVoted] = useState(false);
 
+  const backBoxStyle = {
+    display: 'inline-block',
+    padding: '8px 14px',
+    border: '1px solid #d6d3d1',
+    borderRadius: '8px',
+    background: '#ffffff',
+    fontSize: '13.5px',
+    color: '#1c1917',
+    fontWeight: '500',
+    textDecoration: 'none',
+  };
+
+  const logoutBtnStyle = {
+    padding: '8px 16px',
+    border: '1px solid #e0bcbc',
+    borderRadius: '8px',
+    background: '#f9ecec',
+    color: '#6d2e2e',
+    fontSize: '13.5px',
+    fontWeight: '600',
+    cursor: 'pointer',
+  };
+
   if (!story) {
     return (
       <div className="container">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
+          <Link to="/" style={backBoxStyle}>
+            ← Kembali ke Katalog Cerita
+          </Link>
+          <button type="button" onClick={onLogout} style={logoutBtnStyle}>
+            Keluar
+          </button>
+        </div>
         <p style={{ color: '#8a817c' }}>Cerita tidak ditemukan.</p>
       </div>
     );
@@ -16,11 +47,14 @@ function StoryDetail({ stories }) {
 
   return (
     <div className="container">
-      {/* Navigasi Kembali */}
-      <div style={{ marginBottom: '24px' }}>
-        <Link to="/" style={{ fontSize: '13.5px', color: '#8a817c', fontWeight: '500' }}>
+      {/* Navigasi Kembali (Kotak) & Tombol Keluar */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', gap: '12px', flexWrap: 'wrap' }}>
+        <Link to="/" style={backBoxStyle}>
           ← Kembali ke Katalog Cerita
         </Link>
+        <button type="button" onClick={onLogout} style={logoutBtnStyle}>
+          Keluar
+        </button>
       </div>
 
       {/* Kartu Utama Detail Buku */}
