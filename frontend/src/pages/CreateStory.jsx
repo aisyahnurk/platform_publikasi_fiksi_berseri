@@ -9,7 +9,7 @@ const COVER_THEMES = [
   { name: 'Olive Senja', value: 'linear-gradient(155deg, #3f4e3c, #5c6e58)' },
 ];
 
-function CreateStory({ onAddStory, user }) {
+function CreateStory({ onAddStory, user, onLogout }) {
   const [title, setTitle] = useState('');
   const [genre, setGenre] = useState('AU');
   const [synopsis, setSynopsis] = useState('');
@@ -46,14 +46,18 @@ function CreateStory({ onAddStory, user }) {
 
   return (
     <div className="container">
-      {/* Topbar Navigasi Tombol */}
+      {/* Topbar Konsisten */}
       <div className="topbar">
-        <Link to="/">
-          <button type="button" className="btn-outline">
-            ← Kembali ke Dashboard
-          </button>
+        <Link to="/" className="btn-back">
+          ← Kembali ke Katalog Cerita
         </Link>
-        <span className="tag-badge">Studio Penulis • Naskah Baru</span>
+
+        <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+          <span className="tag-badge">Studio Penulis</span>
+          <button type="button" onClick={onLogout} className="btn-logout">
+            Keluar
+          </button>
+        </div>
       </div>
 
       {/* Header Banner */}
@@ -68,14 +72,12 @@ function CreateStory({ onAddStory, user }) {
         <div style={{ fontSize: '42px', opacity: 0.9 }}>✍️</div>
       </div>
 
-      {/* Layout 2 Kolom */}
       <div style={{
         display: 'grid',
         gridTemplateColumns: '290px 1fr',
         gap: '24px',
         alignItems: 'start'
       }}>
-        {/* Kolom Kiri: Pratinjau Sampul */}
         <div className="bento-box" style={{ textAlign: 'center' }}>
           <div className="bento-title" style={{ justifyContent: 'center' }}>
             <span>Pratinjau Sampul Buku</span>
@@ -108,7 +110,6 @@ function CreateStory({ onAddStory, user }) {
               oleh @{user ? user.username : 'penulis'}
             </p>
 
-            {/* Pilihan Warna Sampul */}
             <div style={{ width: '100%', paddingTop: '14px', borderTop: '1px solid #e5dfd5' }}>
               <label style={{ display: 'block', fontSize: '11.5px', fontWeight: '600', color: '#6b635b', marginBottom: '10px' }}>
                 Pilih Nuansa Sampul
@@ -135,7 +136,6 @@ function CreateStory({ onAddStory, user }) {
           </div>
         </div>
 
-        {/* Kolom Kanan: Form Naskah */}
         <div className="bento-box" style={{ background: '#ffffff', padding: '32px' }}>
           <form onSubmit={handleSubmit}>
             <div className="bento-title">
@@ -212,10 +212,8 @@ function CreateStory({ onAddStory, user }) {
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '20px' }}>
-              <Link to="/">
-                <button type="button" className="btn-outline">
-                  Batal
-                </button>
+              <Link to="/" className="btn-back">
+                Batal
               </Link>
               <button type="submit" className="btn-primary">
                 Terbitkan ke Rak →
