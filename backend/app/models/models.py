@@ -47,6 +47,10 @@ class Story(Base):
     chapters = relationship("Chapter", back_populates="story", cascade="all, delete")
     in_libraries = relationship("LibraryItem", back_populates="story", cascade="all, delete")
 
+    @property
+    def author_username(self):
+        return self.author.username if self.author else ""
+
 
 class StoryCharacter(Base):
     __tablename__ = "story_characters"

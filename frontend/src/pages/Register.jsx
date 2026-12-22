@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import api, { login } from '../api';
 
 function Register({ onLogin }) {
   const [name, setName] = useState('');
@@ -8,22 +9,47 @@ function Register({ onLogin }) {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (password !== confirmPassword) {
       setError('Konfirmasi password tidak cocok.');
       return;
     }
+
+    const cleanUsername = username.trim().toLowerCase();
+    const cleanEmail = email.trim();
+    const cleanName = name.trim();
+
     setError('');
-    onLogin({
-      username: username.trim().toLowerCase(),
-      name: name.trim(),
-      email: email.trim(),
-      role: 'user',
-    });
-    navigate('/');
+    setSubmitting(true);
+
+    try {
+      await api.post('/auth/register', {
+        username: cleanUsername,
+        email: cleanEmail,
+        password,
+      });
+      await login(cleanUsername, password);
+      onLogin({
+        username: cleanUsername,
+        name: cleanName,
+        email: cleanEmail,
+        role: 'user',
+      });
+      navigate('/');
+    } catch (err) {
+      const detail = err.response?.data?.detail;
+      setError(
+        typeof detail === 'string'
+          ? detail
+          : 'Pendaftaran gagal, cek isian kamu.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -226,9 +252,10 @@ function Register({ onLogin }) {
             <button
               type="submit"
               className="btn-primary"
+              disabled={submitting}
               style={{ width: '100%', padding: '11px', marginTop: '6px' }}
             >
-              Daftar & Masuk ke FiksiKita →
+              {submitting ? 'Mendaftarkan...' : 'Daftar & Masuk ke FiksiKita →'}
             </button>
           </form>
 

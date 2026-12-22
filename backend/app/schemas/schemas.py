@@ -115,6 +115,7 @@ class StoryUpdate(BaseModel):
 class StoryResponse(StoryCreate):
     id: int
     author_id: int
+    author_username: str
     status: str
     created_at: datetime
     characters: List[CharacterResponse] = []
