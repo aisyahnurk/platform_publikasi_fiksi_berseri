@@ -1,16 +1,92 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# Frontend FiksiKita
 
-Currently, two official plugins are available:
+## Deskripsi
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Frontend FiksiKita merupakan bagian antarmuka pengguna dari aplikasi Platform Publikasi Fiksi Berseri.
 
-## React Compiler
+Frontend dikembangkan menggunakan React.js untuk menyediakan tampilan dan interaksi bagi pengguna dalam membaca, mencari, membuat, dan mengelola cerita fiksi berseri.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Teknologi
 
-## Expanding the Oxlint configuration
+- React.js
+- Vite
+- JavaScript
+- Axios
+- React Router
+- CSS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Persyaratan
+
+Sebelum menjalankan aplikasi, pastikan sudah menginstal:
+
+- Node.js
+- npm
+- Visual Studio Code
+
+## Instalasi
+
+Masuk ke direktori frontend:
+
+```bash
+cd frontend
+```
+
+Instal seluruh dependensi:
+
+```bash
+npm install
+```
+
+## Menjalankan Aplikasi
+
+Jalankan perintah:
+
+```bash
+npm run dev
+```
+
+Aplikasi dapat diakses melalui alamat yang ditampilkan pada terminal Vite, biasanya:
+
+http://localhost:5173
+
+## Build Aplikasi
+
+Untuk membuat versi production:
+
+```bash
+npm run build
+```
+
+## Struktur Frontend
+
+```text
+frontend/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── pages/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── api.js
+├── package.json
+└── README.md
+```
+
+## Halaman Aplikasi
+
+- Home
+- Login
+- Register
+- Story Detail
+- Read Chapter
+- Create Story
+- Library
+- Admin Dashboard
+
+## Pengembang
+
+- Aisyah
+- Amanda Nadhi

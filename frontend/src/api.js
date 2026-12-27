@@ -1,10 +1,14 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:8000/api', // Ubah port sesuai backend temanmu (misal 8000 jika Laravel)
-  headers: {
-    'Content-Type': 'application/json',
-  },
+  baseURL: 'http://localhost:8000',
+});
+
+// Kirim token otomatis kalau sudah login
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('fiksikita_token');
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
 });
 
 export default api;
